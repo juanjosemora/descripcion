@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>CBA Task Manager</h1>
+
+<button id="logoutBtn">
+Cerrar Sesión
+</button>
+
+<hr>
+
+<h2>Proyectos</h2>
+
+<input
+type="text"
+id="nombreProyecto"
+placeholder="Nombre del proyecto">
+
+<button id="crearProyecto">
+Crear Proyecto
+</button>
+
+<ul id="listaProyectos"></ul>
+
+<hr>
+
+<h2>Tareas</h2>
+
+<input
+type="text"
+id="tituloTarea"
+placeholder="Título">
+
+<label for="estadoTarea">Estado</label>
+<select id="estadoTarea">
+    <option>Pendiente</option>
+    <option>En Proceso</option>
+    <option>Finalizada</option>
+</select>
+
+<button id="crearTarea">
+Crear Tarea
+</button>
+
+<ul id="listaTareas"></ul>
+
+</div>
+
+<script type="module" src="app.js"></script>
+
+    //firebase.js
+    <script type="module">
+    import { db } from './firebase.js';
+    import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // Función de ejemplo para agregar una tarea a tu colección de Firestore
+    async function crearTarea(nombreTarea) {
+      try {
+        const docRef = await addDoc(collection(db, "tareas"), {
+          titulo: nombreTarea,
+          completada: false,
+          fechaCreacion: new Date()
+        });
+        console.log("Tarea guardada con ID:", docRef.id);
+      } catch (error) {
+        console.error("Error al guardar tarea:", error);
+      }
+    }
+  </script>
+</body>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBA Task Manager</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📋 CBA Task Manager</h1>
+
+    <!-- ==================== -->
+    <!-- AUTENTICACIÓN -->
+    <!-- ==================== -->
+
+    <div id="auth">
+
+        <h2>🔐 Inicio de Sesión</h2>
+
+        <label for="email">Correo electrónico</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Correo electrónico"
+            title="Correo electrónico"
+        >
+
+        <label for="password">Contraseña</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Contraseña"
+            title="Contraseña"
+        >
+
+        <button id="btnRegister">
+            Registrarse
+        </button>
+
+        <button id="btnLogin">
+            Iniciar Sesión
+        </button>
+
+    </div>
+
+    <!-- ==================== -->
+    <!-- PANEL -->
+    <!-- ==================== -->
+
+    <div id="panel" class="hidden">
+
+        <h2>📊 Dashboard</h2>
+
+        <p class="bienvenida">
+            Bienvenido al sistema de gestión de proyectos y tareas.
+        </p>
+
+        <!-- Tarjetas -->
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>📁 Proyectos</h3>
+                <p id="totalProyectos">0</p>
+            </div>
+
+            <div class="card">
+                <h3>📋 Tareas</h3>
+                <p id="totalTareas">0</p>
+            </div>
+
+            <div class="card">
+                <h3>🟡 Pendientes</h3>
+                <p id="totalPendientes">0</p>
+            </div>
+
+            <div class="card">
+                <h3>🟢 Completadas</h3>
+                <p id="totalCompletadas">0</p>
+            </div>
+
+        </div>
+
+        <button id="logout">
+            Cerrar Sesión
+        </button>
+
+        <div id="mensaje"></div>
+
+        <hr>
+
+        <!-- ==================== -->
+        <!-- PROYECTOS -->
+        <!-- ==================== -->
+
+        <h3>📁 Gestión de Proyectos</h3>
+
+        <label for="nombreProyecto">Nombre del proyecto</label>
+
+        <input
+            type="text"
+            id="nombreProyecto"
+            placeholder="Nombre del proyecto"
+            title="Nombre del proyecto"
+        >
+
+        <button id="crearProyecto">
+            Crear Proyecto
+        </button>
+
+        <ul id="listaProyectos"></ul>
+
+        <hr>
+
+        <!-- ==================== -->
+        <!-- TAREAS -->
+        <!-- ==================== -->
+
+        <h3>✅ Gestión de Tareas</h3>
+
+        <label for="tituloTarea">Título de la tarea</label>
+
+        <input
+            type="text"
+            id="tituloTarea"
+            placeholder="Título de la tarea"
+            title="Título de la tarea"
+        >
+
+        <label for="estadoTarea">Estado</label>
+
+        <select id="estadoTarea">
+
+            <option value="Pendiente">Pendiente</option>
+            <option value="En Proceso">En Proceso</option>
+            <option value="Completada">Completada</option>
+
+        </select>
+
+        <label for="prioridadTarea">Prioridad</label>
+
+        <select id="prioridadTarea">
+
+            <option value="Baja">Baja</option>
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+
+        </select>
+
+        <label for="fechaLimite">Fecha límite</label>
+
+        <input
+            type="date"
+            id="fechaLimite"
+        >
+
+        <button id="crearTarea">
+            Crear Tarea
+        </button>
+
+        <ul id="listaTareas"></ul>
+
+        <hr>
+
+        <!-- ==================== -->
+        <!-- BUSCADOR -->
+        <!-- ==================== -->
+
+        <h3>🔍 Buscar y Filtrar</h3>
+
+        <label for="buscarTarea">
+            Buscar tarea
+        </label>
+
+        <input
+            type="text"
+            id="buscarTarea"
+            placeholder="Buscar tarea..."
+        >
+
+        <label for="filtroEstado">
+            Filtrar por estado
+        </label>
+
+        <select
+            id="filtroEstado"
+            aria-label="Filtrar por estado"
+        >
+
+            <option value="Todas">
+                Todas
+            </option>
+
+            <option value="Pendiente">
+                Pendiente
+            </option>
+
+            <option value="En Proceso">
+                En Proceso
+            </option>
+
+            <option value="Completada">
+                Completada
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
